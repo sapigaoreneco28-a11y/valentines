@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Valentine Date 💕</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #fff0f5;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+img {
+    width: 260px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #ff4d6d;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    font-size: 18px;
+}
+
+li {
+    margin: 10px 0;
+}
+
+/* ❤️ Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Romantic Music -->
+<audio id="bgMusic" loop>
+    <!-- You can replace this with your own mp3 -->
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+    <h2>Our agenda today 💖</h2>
+    <ul>
+        <li>🍽️ Eat together (virtually)</li>
+        <li>🎬 Watch movie together</li>
+        <li>🔥 Have fun at night time 🫣</li>
+    </ul>
+</div>
+
+<script>
+    // Play music only if YES was pressed
+    if (localStorage.getItem("saidYes") === "true") {
+        document.getElementById("bgMusic").play();
+    }
+
+    // Create floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
